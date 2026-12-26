@@ -38,8 +38,8 @@ class QRCodeGenerateViewSet(GenericViewSet):
 
             return Response(data={"qr_code_base64": img_str}, status=status.HTTP_200_OK)
 
-        except Exception as e:
-            logger.exception(f"Failed to generate QR code. Error: {e}")
+        except Exception:
+            logger.exception("Failed to generate QR code.")
             return Response(
                 data={"detail": "An error occurred while generating QR code"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,

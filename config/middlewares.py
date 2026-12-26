@@ -47,7 +47,7 @@ class RequestLogMiddleware:
             if data.get("password"):
                 data["password"] = "******"
             return data
-        except Exception:
+        except (json.JSONDecodeError, TypeError):
             return data
 
     @staticmethod

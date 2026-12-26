@@ -1,4 +1,4 @@
 -r requirements.txt
 
 pre-commit<5
-ruff<0.16
+ruff<0.18

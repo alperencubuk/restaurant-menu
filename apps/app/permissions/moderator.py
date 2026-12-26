@@ -25,9 +25,7 @@ class IsModerator(BasePermission):
 
     @staticmethod
     def _is_moderator(user, restaurant):
-        if user.id in restaurant.moderators.values_list("id", flat=True):
-            return True
-        return False
+        restaurant.moderators.filter(id=user.id).exists()
 
     @staticmethod
     def _get_restaurant_from_obj(obj):

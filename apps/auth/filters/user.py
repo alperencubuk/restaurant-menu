@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.contrib.auth.models import User
 from django_filters.rest_framework import FilterSet
 
@@ -5,7 +7,7 @@ from django_filters.rest_framework import FilterSet
 class UserFilter(FilterSet):
     class Meta:
         model = User
-        fields = {
+        fields: ClassVar[dict] = {
             "id": ["exact"],
             "username": ["exact", "icontains", "istartswith"],
             "email": ["exact", "icontains", "istartswith"],

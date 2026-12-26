@@ -165,8 +165,9 @@ REST_FRAMEWORK = {
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
     "DEFAULT_FILTER_BACKENDS": (
-        "django_filters.rest_framework.DjangoFilterBackend",
-        "rest_framework.filters.OrderingFilter",
+        "config.filters.AutoFilterBackend",
+        # "django_filters.rest_framework.DjangoFilterBackend",
+        # "rest_framework.filters.OrderingFilter",
     ),
     "DEFAULT_PAGINATION_CLASS": "config.core.Pagination",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
@@ -186,10 +187,10 @@ PHONENUMBER_DEFAULT_REGION = getenv("PHONENUMBER_DEFAULT_REGION", "TR")
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(
-        minutes=int(getenv("ACCESS_TOKEN_LIFETIME_MINUTES", 60))
+        minutes=int(getenv("ACCESS_TOKEN_LIFETIME_MINUTES", "60"))
     ),
     "REFRESH_TOKEN_LIFETIME": timedelta(
-        days=int(getenv("REFRESH_TOKEN_LIFETIME_DAYS", 30))
+        days=int(getenv("REFRESH_TOKEN_LIFETIME_DAYS", "30"))
     ),
     "UPDATE_LAST_LOGIN": True,
     "ROTATE_REFRESH_TOKENS": True,

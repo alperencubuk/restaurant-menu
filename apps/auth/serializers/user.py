@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.contrib.auth.models import User
 from rest_framework.serializers import ModelSerializer
 
@@ -9,7 +11,7 @@ class UserSerializer(ModelSerializer):
 
     class Meta:
         model = User
-        extra_kwargs = {"password": {"write_only": True}}
+        extra_kwargs: ClassVar[dict] = {"password": {"write_only": True}}
         fields = "__all__"
 
     def update(self, instance, validated_data):
@@ -33,14 +35,14 @@ class MeSerializer(UserSerializer):
             "groups",
             "user_permissions",
         )
-        extra_kwargs = {"password": {"write_only": True}}
+        extra_kwargs: ClassVar[dict] = {"password": {"write_only": True}}
         fields = "__all__"
 
 
 class CreateUserSerializer(ModelSerializer):
     class Meta:
         model = User
-        extra_kwargs = {"password": {"write_only": True}}
+        extra_kwargs: ClassVar[dict] = {"password": {"write_only": True}}
         fields = ("username", "password", "first_name", "last_name", "email")
 
     def create(self, validated_data):
