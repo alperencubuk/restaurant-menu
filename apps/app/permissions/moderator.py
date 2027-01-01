@@ -25,7 +25,7 @@ class IsModerator(BasePermission):
 
     @staticmethod
     def _is_moderator(user, restaurant):
-        restaurant.moderators.filter(id=user.id).exists()
+        return restaurant.moderators.filter(id=user.id).exists()
 
     @staticmethod
     def _get_restaurant_from_obj(obj):
@@ -39,7 +39,7 @@ class IsModerator(BasePermission):
             "default": lambda x: None,
         }
 
-        return relations.get(type(obj), "default")(obj)
+        return relations.get(type(obj), relations["default"])(obj)
 
     @staticmethod
     def _get_restaurant_from_request(request):
